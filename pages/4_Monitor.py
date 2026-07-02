@@ -39,39 +39,16 @@ portfolio = {
 }
 st.dataframe(pd.DataFrame(portfolio), use_container_width=True, hide_index=True)
 
-st.markdown("---")
-st.markdown("### FR AELA Portfolio — Consumption Dashboard")
-st.markdown("*France holds 13 of the 109 globally tracked AELA accounts (~$25.8M ACV) — the 3rd largest OU*")
-
 accounts = [
-    {"Account": "Bouygues Telecom", "AELA ACV": 5.58, "Risk": "Under pressure", "Quadrant": "Q2", "color": "#ff9800"},
-    {"Account": "Engie", "AELA ACV": 4.70, "Risk": "Just starting", "Quadrant": "Q3", "color": "#ff9800"},
-    {"Account": "Adecco", "AELA ACV": 4.40, "Risk": "Blocked (Voice bugs)", "Quadrant": "Q1", "color": "#f44336"},
-    {"Account": "LVMH", "AELA ACV": 3.87, "Risk": "Onboarding", "Quadrant": "Q4", "color": "#9e9e9e"},
-    {"Account": "Malakoff Humanis", "AELA ACV": 3.25, "Risk": "No FDE — pipeline", "Quadrant": "TBC", "color": "#f44336"},
-    {"Account": "Decathlon", "AELA ACV": 2.08, "Risk": "Specialist assigned", "Quadrant": "Q3", "color": "#ffc107"},
-    {"Account": "Criteo", "AELA ACV": 2.08, "Risk": "Ramp-down", "Quadrant": "Q3→Q4", "color": "#9e9e9e"},
-    {"Account": "Edenred", "AELA ACV": 0.81, "Risk": "Monitor", "Quadrant": "Q4", "color": "#9e9e9e"},
+    {"Account": "Bouygues Telecom", "Risk": "Under pressure", "Quadrant": "Q2", "color": "#ff9800"},
+    {"Account": "Engie", "Risk": "Just starting", "Quadrant": "Q3", "color": "#ff9800"},
+    {"Account": "Adecco", "Risk": "Blocked (Voice bugs)", "Quadrant": "Q1", "color": "#f44336"},
+    {"Account": "LVMH", "Risk": "Onboarding", "Quadrant": "Q4", "color": "#9e9e9e"},
+    {"Account": "Malakoff Humanis", "Risk": "No FDE — pipeline", "Quadrant": "TBC", "color": "#f44336"},
+    {"Account": "Decathlon", "Risk": "Specialist assigned", "Quadrant": "Q3", "color": "#ffc107"},
+    {"Account": "Criteo", "Risk": "Ramp-down", "Quadrant": "Q3→Q4", "color": "#9e9e9e"},
+    {"Account": "Edenred", "Risk": "Monitor", "Quadrant": "Q4", "color": "#9e9e9e"},
 ]
-df = pd.DataFrame(accounts)
-
-fig = go.Figure(go.Bar(
-    x=df["Account"], y=df["AELA ACV"],
-    marker_color=df["color"],
-    text=[f"${v}M" for v in df["AELA ACV"]],
-    textposition="outside",
-    hovertemplate="<b>%{x}</b><br>ACV: $%{y}M<extra></extra>",
-))
-fig.update_layout(
-    title="AELA ACV by Account (FR Portfolio)",
-    yaxis_title="AELA ACV ($M)",
-    plot_bgcolor="white",
-    height=380,
-    margin=dict(t=50, b=40),
-)
-st.plotly_chart(fig, use_container_width=True)
-
-st.dataframe(df[["Account", "AELA ACV", "Risk", "Quadrant"]], use_container_width=True, hide_index=True)
 
 # Alert simulation
 st.markdown("---")

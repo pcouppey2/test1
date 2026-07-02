@@ -49,7 +49,7 @@ with col1:
 with col2:
     st.markdown('<div class="kpi-card"><h3>13%</h3><p>AELA accounts consistently consuming</p></div>', unsafe_allow_html=True)
 with col3:
-    st.markdown('<div class="kpi-card"><h3>~$25.8M</h3><p>France AELA ACV (13/109 accounts)</p></div>', unsafe_allow_html=True)
+    st.markdown('<div class="kpi-card"><h3>13 / 109</h3><p>France AELA accounts — 3rd largest OU</p></div>', unsafe_allow_html=True)
 with col4:
     st.markdown('<div class="kpi-card"><h3>12 weeks</h3><p>Standard time-boxed engagement</p></div>', unsafe_allow_html=True)
 
