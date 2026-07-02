@@ -53,7 +53,7 @@ with ctx_col:
       </div>
       <div class="ctx-row">
         <div class="ctx-label">Who</div>
-        <div class="ctx-value">Account team + Builders<br>(Strategist / Leader)</div>
+        <div class="ctx-value">Account team + Builders<br>(Strategist / Leader) + SE</div>
       </div>
       <div class="ctx-row">
         <div class="ctx-label">What</div>
