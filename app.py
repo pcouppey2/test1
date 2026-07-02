@@ -1,4 +1,5 @@
 import streamlit as st
+from auth import require_password
 
 st.set_page_config(
     page_title="FDE France — Engagement Model",
@@ -7,9 +8,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-pwd = st.text_input("Enter access password", type="password")
-if pwd != st.secrets["APP_PASSWORD"]:
-    st.stop()
+require_password()
 
 # Salesforce brand colors
 SF_BLUE = "#0070D2"

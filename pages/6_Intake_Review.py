@@ -1,5 +1,8 @@
+from auth import require_password
 import streamlit as st
 import pandas as pd
+
+require_password()
 
 st.set_page_config(page_title="Intake Review", page_icon="📋", layout="wide")
 

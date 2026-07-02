@@ -1,6 +1,9 @@
+from auth import require_password
 import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
+
+require_password()
 
 st.set_page_config(page_title="4 · Monitor", page_icon="📊", layout="wide")
 
