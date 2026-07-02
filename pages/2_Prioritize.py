@@ -77,11 +77,13 @@ with mat_col:
     st.markdown(f"""
     <div style="font-size:0.8rem;color:{SF_DARK};margin-bottom:0.5rem;">
       <strong>Readiness dimensions:</strong>
-      💰 Business / OU Priority (AOV, AELA ACV, Big Bet alignment, Flagship/Customer story potential) &nbsp;|&nbsp;
-      💡 UC Complexity &amp; Product Gap (standard vs. frontier, known blockers) &nbsp;|&nbsp;
-      📈 Consumption Potential (targets set, consumption plan exists) &nbsp;|&nbsp;
-      🏢 Overall Readiness (sponsor, internal team, data readiness) &nbsp;|&nbsp;
-      🔄 Ecosystem Availability (Partner / ProServ continuity post-FDE)
+      <ul style="margin:0.4rem 0 0 1rem;padding:0;line-height:1.8;">
+        <li>💰 <strong>Business / OU Priority</strong> — AOV, AELA ACV, Big Bet alignment, Flagship / Customer story potential</li>
+        <li>💡 <strong>UC Complexity &amp; Product Gap</strong> — standard vs. frontier, known blockers</li>
+        <li>📈 <strong>Consumption Potential</strong> — targets set, consumption plan exists</li>
+        <li>🏢 <strong>Overall Readiness</strong> — sponsor, internal team, data readiness</li>
+        <li>🔄 <strong>Ecosystem Availability</strong> — Partner / ProServ continuity post-FDE</li>
+      </ul>
     </div>
     """, unsafe_allow_html=True)
 
