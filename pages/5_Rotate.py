@@ -1,64 +1,84 @@
 from auth import require_password
 import streamlit as st
 import pandas as pd
+from styles import inject_global_css, page_header
 
 require_password()
-
 st.set_page_config(page_title="5 · Rotate", page_icon="🔄", layout="wide")
+inject_global_css()
 
-SF_BLUE = "#0070D2"; SF_DARK = "#032D60"
-st.markdown(f"""<style>
-  .stage-header{{background:linear-gradient(90deg,{SF_DARK},{SF_BLUE});color:white;
-    padding:0.8rem 1.4rem;border-radius:8px;margin-bottom:1rem;}}
-  .stage-header h3{{color:white;margin:0;}}
-  .success-box{{background:#e8f5e9;border-left:5px solid #2e7d32;padding:0.8rem 1.2rem;border-radius:6px;margin:4px 0;color:#1a1a1a;}}
-  .exit-box{{background:#ffebee;border-left:5px solid #c62828;padding:0.8rem 1.2rem;border-radius:6px;margin:4px 0;color:#1a1a1a;}}
-  .process-step{{background:#f3f7ff;border:1px solid #90caf9;border-radius:8px;padding:0.8rem 1rem;text-align:center;color:#1a1a1a;}}
-</style>""", unsafe_allow_html=True)
+P = {"blue": "#0176D3", "navy": "#032D60", "green": "#2E844A", "red": "#BA0517",
+     "surface": "#1A1D27", "surface2": "#22263A", "border": "#2E3350",
+     "text": "#E8ECF4", "muted": "#8B92A8"}
 
-st.markdown(f'<div class="stage-header"><h3>🔄 Step 5 — How We Rotate: Exit & Graduation Plan</h3>'
-            f'<p>FDE pods rotate 3–4 times per year — graduation by design, not by attrition</p></div>', unsafe_allow_html=True)
+page_header("🔄", "Step 5 — How We Rotate: Exit & Graduation Plan",
+            "FDE pods rotate 3–4 times per year — graduation by design, not by attrition")
 
-st.markdown("""
-> **The FDE is successful when it is no longer needed.**
-> The measure of success is customer self-sufficiency and consumption at scale — not FDE hours delivered.
-
-FDE pods rotate **3–4 times per year** across the portfolio. No account holds a pod indefinitely.
-This is not about pulling teams away mid-delivery — it is about designing engagements that are **inherently time-boxed**.
-""")
+st.markdown(f"""
+<div class="card" style="border-left:4px solid {P['blue']};margin-bottom:1.5rem;">
+  <div style="font-size:1rem;font-weight:700;color:#FFFFFF;margin-bottom:0.4rem;">
+    "The FDE is successful when it is no longer needed."
+  </div>
+  <div style="font-size:0.85rem;color:{P['muted']};line-height:1.6;">
+    The measure of success is customer self-sufficiency and consumption at scale — not FDE hours delivered.
+    FDE pods rotate <strong>3–4 times per year</strong>. No account holds a pod indefinitely.
+    Engagements are <strong>inherently time-boxed</strong> — this is by design.
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
 st.markdown("---")
-st.markdown("### Graduation Criteria (Successful Exit)")
-st.markdown("*All of the following must be met before graduation is submitted:*")
+st.markdown("### Graduation Criteria — All must be met")
 
 criteria = [
-    ("Consumption", "Agent(s) at or approaching steady-state consumption target (AWU on track)"),
-    ("Deployment", "Prioritized UC(s) fully deployed to all desired channels"),
-    ("Barriers", "All High/Medium barriers resolved; Low barriers on a clear path not dependent on FDE"),
-    ("Self-sufficiency", "Customer team can sustain and expand independently (or via Partner/ProServ)"),
-    ("Continuity plan", "Ongoing support structure confirmed before FDE exits"),
-    ("Ecosystem handoff", "AE, CSM, Consumption Lead, ProServ, Partner fully briefed"),
-    ("Scale Plan", "Roadmap of Use cases formalized and validated (esp. for AELA) — geographic scale-up (Roll-out plan)"),
-    ("Long-term foundations", "Health monitoring / foundation for Organization and Governance, Change Management — Agentic Transformation"),
+    ("Consumption",        "Agent(s) at or approaching steady-state consumption target (AWU on track)"),
+    ("Deployment",         "Prioritized UC(s) fully deployed to all desired channels"),
+    ("Barriers",           "All High/Medium barriers resolved; Low barriers on a clear path not dependent on FDE"),
+    ("Self-sufficiency",   "Customer team can sustain and expand independently (or via Partner/ProServ)"),
+    ("Continuity plan",    "Ongoing support structure confirmed before FDE exits"),
+    ("Ecosystem handoff",  "AE, CSM, Consumption Lead, ProServ, Partner fully briefed"),
+    ("Scale Plan",         "Roadmap of Use cases formalized and validated (esp. for AELA) — geographic scale-up"),
+    ("Long-term foundations","Health monitoring, Governance, Change Management — Agentic Transformation"),
 ]
 
 col1, col2 = st.columns(2)
 for i, (name, desc) in enumerate(criteria):
     target = col1 if i % 2 == 0 else col2
     with target:
-        st.markdown(f'<div class="success-box">✅ <strong>{name}</strong><br>{desc}</div>', unsafe_allow_html=True)
+        target.markdown(f"""
+<div style="display:flex;gap:10px;align-items:flex-start;padding:9px 0;
+            border-bottom:1px solid {P['border']};">
+  <span style="color:#4CAF7D;font-size:1rem;flex-shrink:0;margin-top:1px;">✓</span>
+  <div>
+    <div style="font-size:0.85rem;font-weight:600;color:#FFFFFF;">{name}</div>
+    <div style="font-size:0.78rem;color:{P['muted']};line-height:1.4;margin-top:2px;">{desc}</div>
+  </div>
+</div>""", unsafe_allow_html=True)
 
 st.markdown("---")
 st.markdown("### Graduation Process Flow")
-steps = ["DS submits in account Momentum channel", "FDE OU Leader reviews", "Sales OU Leader approves", "Customer Readout call", "Case closure"]
+steps = [
+    ("1", "DS submits",         "In account Momentum channel"),
+    ("2", "FDE OU Leader",      "Reviews graduation request"),
+    ("3", "Sales OU Leader",    "Approves graduation"),
+    ("4", "Customer Readout",   "Final call with customer"),
+    ("5", "Case closure",       "Org62 case closed"),
+]
 cols = st.columns(len(steps))
-for col, step in zip(cols, steps):
-    with col:
-        st.markdown(f'<div class="process-step">➡️ {step}</div>', unsafe_allow_html=True)
+for col, (num, title, sub) in zip(cols, steps):
+    col.markdown(f"""
+<div style="background:{P['surface2']};border:1px solid {P['border']};border-radius:10px;
+  padding:0.9rem 0.8rem;text-align:center;position:relative;">
+  <div style="width:28px;height:28px;background:{P['blue']};border-radius:50%;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 0.5rem;
+    font-size:0.85rem;font-weight:800;color:white;">{num}</div>
+  <div style="font-size:0.85rem;font-weight:700;color:#FFFFFF;margin-bottom:3px;">{title}</div>
+  <div style="font-size:0.72rem;color:{P['muted']};line-height:1.3;">{sub}</div>
+</div>""", unsafe_allow_html=True)
 
 st.markdown("---")
 st.markdown("### Early Exit Criteria")
-st.markdown('<div class="exit-box">An engagement should be considered for early exit if any of the following apply:</div>', unsafe_allow_html=True)
+st.markdown(f'<div class="alert-red" style="margin-bottom:0.8rem;">An engagement should be considered for early exit if any of the following apply:</div>', unsafe_allow_html=True)
 for item in [
     "Customer consistently unresponsive or unavailable",
     "Operational / organizational unreadiness impossible to resolve within engagement",
@@ -66,9 +86,11 @@ for item in [
     "Unresolvable product gaps with no acceptable workaround on current roadmap",
     "Customer has de-prioritized Agentforce investment",
 ]:
-    st.markdown(f'<div class="exit-box">🔴 {item}</div>', unsafe_allow_html=True)
-
-st.markdown("**Early exit process:** DS submits Early Exit Request → FDE OU Leader reviews → Sales OU Leader approves → Customer Readout with recommendations → Case closure")
+    st.markdown(f"""
+<div style="display:flex;gap:10px;padding:7px 0;border-bottom:1px solid {P['border']};">
+  <span style="color:#FF6B6B;flex-shrink:0;">🔴</span>
+  <span style="font-size:0.85rem;color:{P['text']};">{item}</span>
+</div>""", unsafe_allow_html=True)
 
 st.markdown("---")
 st.markdown("### Graduation Signals by Quadrant")
@@ -90,9 +112,16 @@ grad = {
 st.dataframe(pd.DataFrame(grad), use_container_width=True, hide_index=True)
 
 st.markdown("---")
-st.markdown("### Re-engagement & Paid Pod Options")
 col1, col2 = st.columns(2)
 with col1:
-    st.info("**Re-engagement:** Post-graduation, FDE can re-engage for a new 12-week cycle for a net-new complex UC. New nomination required (exceptional conditions).")
+    st.markdown(f"""
+<div class="alert-blue">
+  <strong>Re-engagement:</strong> Post-graduation, FDE can re-engage for a new 12-week cycle
+  for a net-new complex UC. New nomination required (exceptional conditions).
+</div>""", unsafe_allow_html=True)
 with col2:
-    st.warning("**Paid Pod:** For accounts requesting FDE capacity beyond the standard complimentary scope, a paid pod model can be considered. To be defined with OU leadership (GTM / dedicated paid offer — positioning vs. ProServ).")
+    st.markdown(f"""
+<div class="alert-amber">
+  <strong>Paid Pod:</strong> For accounts requesting FDE capacity beyond the standard complimentary scope,
+  a paid pod model can be considered. To be defined with OU leadership.
+</div>""", unsafe_allow_html=True)

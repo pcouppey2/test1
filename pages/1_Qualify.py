@@ -1,94 +1,199 @@
 from auth import require_password
 import streamlit as st
 import pandas as pd
+from styles import inject_global_css, page_header, ctx_card, badge
 
 require_password()
-
 st.set_page_config(page_title="1 · Qualify", page_icon="🔍", layout="wide")
+inject_global_css()
 
-SF_BLUE = "#0070D2"; SF_DARK = "#032D60"; SF_LIGHT = "#F3F7FF"
-st.markdown(f"""<style>
-  .stage-header{{background:linear-gradient(90deg,{SF_DARK},{SF_BLUE});color:white;
-    padding:0.8rem 1.4rem;border-radius:8px;margin-bottom:1rem;}}
-  .stage-header h3{{color:white;margin:0;}}
-  .stage-header p{{color:#cce0ff;margin:0.2rem 0 0;font-size:0.85rem;}}
-  .green-signal{{color:#2e7d32;font-weight:600;}}
-  .warn{{background:#fff8e1;border-left:4px solid #f9a825;padding:0.7rem 1rem;border-radius:6px;color:#1a1a1a;}}
-</style>""", unsafe_allow_html=True)
-
-st.markdown(f'<div class="stage-header"><h3>🔍 Step 1 — How We Qualify: Simplified Intake Process</h3>'
-            f'<p>Pre-qualification layer upstream of the Global Agentforce FDE SOP</p></div>', unsafe_allow_html=True)
+page_header("🔍", "Step 1 — How We Qualify",
+            "Pre-qualification layer upstream of the Global Agentforce FDE SOP")
 
 st.markdown("""
 The France OU intake process is a **pre-qualification layer** sitting upstream of the Global Agentforce FDE SOP.
 All accounts entering the FR funnel must still follow the Global nomination and approval process via `#agentforce-fde-momentum-program-nominations`.
-The FR layer ensures that only qualified, ready accounts reach Stage 3.
 """)
 
-# Funnel overview
-st.markdown("### The 4-Stage Funnel")
-stages = [
-    {"stage": "1 — Interest", "who": "(AEs), RVP, AVP", "what": "Initiate FDE intake", "how": "Slackbot Skills / Qualification Bot", "timeline": "D", "sla": "Acknowledgement within 48h"},
-    {"stage": "2 — Pre-qualif.", "who": "Account team + Builders (Strategist /Leader) + SE", "what": "H-L readiness review", "how": "Quadrant placement (Readiness vs PTC)", "timeline": "D+7", "sla": "Readiness × PTC score within S+1"},
-    {"stage": "3.1 — Submission", "who": "OU Leader (Sales + FDE)", "what": "Confirm submission", "how": "Quadrant placement + Customer expertise", "timeline": "D+7", "sla": "OU Leader decision within S+1"},
-    {"stage": "3.2 — Qualification", "who": "Strategist(s)", "what": "In-depth qualification", "how": "Slack channel / workflow + Consumption council", "timeline": "D+14", "sla": "DS allocated for extended qualification"},
-    {"stage": "4 — FDE Allocation", "who": "Builder Leader", "what": "FDE / builder allocation confirmed", "how": "Org62 pod assignment, case team, SOW tracking, Capacity dashboard", "timeline": "Depending on start date", "sla": "Secure clean entry AND clean exit gates"},
+# ── 4-Stage Funnel table ──────────────────────────────────────────────────────
+st.markdown("## The 4-Stage Funnel")
+
+P = {"bg": "#0F1117", "surface": "#1A1D27", "surface2": "#22263A",
+     "border": "#2E3350", "blue": "#0176D3", "navy": "#032D60",
+     "text": "#E8ECF4", "muted": "#8B92A8"}
+
+stages_html = ""
+cols_data = [
+    ("1 — Interest",      "AEs, RVP, AVP",                                          "Initiate FDE intake",              "Slackbot Skills / Qualification Bot",                   "D",      "Acknowledgement within 48h"),
+    ("2 — Pre-qualif.",   "Account team + Builders<br>(Strategist /Leader) + SE",   "H-L readiness review",             "Quadrant placement<br>(Readiness vs PTC)",              "D+7",    "Readiness × PTC score within S+1"),
+    ("3.1 — Submission",  "OU Leader (Sales + FDE)",                                "Confirm submission",               "Quadrant placement + Customer expertise",               "D+7",    "OU Leader decision within S+1"),
+    ("3.2 — Qualification","Strategist(s)",                                         "In-depth qualification",           "Slack channel / workflow + Consumption council",        "D+14",   "DS allocated for extended qualification"),
+    ("4 — FDE Allocation","Builder Leader",                                         "FDE / builder allocation confirmed","Org62 pod assignment, case team, SOW, Capacity dashboard","On start date","Clean entry AND clean exit gates"),
 ]
-df = pd.DataFrame(stages)
-st.dataframe(df, use_container_width=True, hide_index=True)
 
-st.info("**NB:** Expedite process / fast-track for Pre-Sales engagement (SLA < 1 day)  \n**NB2:** Intake and validation workflow will be embedded within current governance and existing cadence")
+for i, (stage, who, what, how, when, sla) in enumerate(cols_data):
+    bg = P["surface2"] if i % 2 == 0 else P["surface"]
+    stages_html += f"""
+<tr style="background:{bg};">
+  <td style="padding:10px 14px;font-weight:700;color:#E8ECF4;white-space:nowrap;">{stage}</td>
+  <td style="padding:10px 14px;color:{P['muted']};font-size:0.83rem;">{who}</td>
+  <td style="padding:10px 14px;color:#E8ECF4;font-size:0.83rem;font-weight:600;">{what}</td>
+  <td style="padding:10px 14px;color:{P['muted']};font-size:0.83rem;">{how}</td>
+  <td style="padding:10px 14px;text-align:center;font-size:0.83rem;color:#1B9AF7;font-weight:600;">{when}</td>
+  <td style="padding:10px 14px;font-size:0.78rem;color:{P['muted']};font-style:italic;">{sla}</td>
+</tr>"""
 
-# Stage details
+st.markdown(f"""
+<div style="overflow-x:auto;border-radius:10px;border:1px solid {P['border']};margin-bottom:1.5rem;">
+<table style="width:100%;border-collapse:collapse;font-family:inherit;">
+<thead>
+<tr style="background:{P['navy']};">
+  <th style="padding:10px 14px;text-align:left;color:#A0C8FF;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Stage</th>
+  <th style="padding:10px 14px;text-align:left;color:#A0C8FF;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">Who</th>
+  <th style="padding:10px 14px;text-align:left;color:#A0C8FF;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">What</th>
+  <th style="padding:10px 14px;text-align:left;color:#A0C8FF;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">How</th>
+  <th style="padding:10px 14px;text-align:center;color:#A0C8FF;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">When</th>
+  <th style="padding:10px 14px;text-align:left;color:#A0C8FF;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;">SLA</th>
+</tr>
+</thead>
+<tbody>{stages_html}</tbody>
+</table>
+</div>
+""", unsafe_allow_html=True)
+
+st.markdown(f"""
+<div class="alert-blue" style="margin-bottom:1.5rem;">
+  <strong>NB:</strong> Expedite process / fast-track for Pre-Sales engagement (SLA &lt; 1 day)<br>
+  <strong>NB2:</strong> Intake and validation workflow will be embedded within current governance and existing cadence
+</div>
+""", unsafe_allow_html=True)
+
+# ── Stage details tabs ────────────────────────────────────────────────────────
 st.markdown("---")
-tab1, tab2, tab3, tab4 = st.tabs(["Stage 1 — Expression of Interest", "Stage 2 — Pre-Qualification", "Stage 3 — OU Approval", "Stage 4 — Pod Assignment"])
+tab1, tab2, tab3, tab4 = st.tabs([
+    "Stage 1 — Expression of Interest",
+    "Stage 2 — Pre-Qualification",
+    "Stage 3 — OU Approval",
+    "Stage 4 — Pod Assignment",
+])
 
 with tab1:
-    st.markdown("**Who submits:** Core AE, AFDC AE, Sales OU Leader")
-    st.markdown("**Channel:** `#fr-fde-intake` *(to be created)*")
-    st.markdown("**SLA:** Acknowledgement within 48h by Portfolio Leader")
-    st.markdown("#### Minimum Entry Criteria")
-    criteria = [
-        ("Agentforce licenses provisioned (or in final signature stage)", True),
-        ("Executive sponsor identified (C-level or VP-level)", True),
-        ("At least 1 prioritized agent use case defined", True),
-        ("Implementation type confirmed (DIY / Partner / ProServ)", True),
-    ]
-    for c, _ in criteria:
-        st.markdown(f"✅ {c}")
-    st.markdown('<div class="warn">3 or more criteria not met → Route to Pre-Sales POC / Builder support or Success team (if Signature)</div>', unsafe_allow_html=True)
+    col_a, col_b = st.columns([1, 1])
+    with col_a:
+        ctx_card([
+            ("Who submits", "Core AE, AFDC AE, Sales OU Leader"),
+            ("Channel", "#fr-fde-intake <em>(to be created)</em>"),
+            ("SLA", "Acknowledgement within 48h by Portfolio Leader"),
+        ])
+    with col_b:
+        st.markdown("#### Minimum Entry Criteria")
+        for c in [
+            "Agentforce licenses provisioned (or in final signature stage)",
+            "Executive sponsor identified (C-level or VP-level)",
+            "At least 1 prioritized agent use case defined",
+            "Implementation type confirmed (DIY / Partner / ProServ)",
+        ]:
+            st.markdown(f"""
+<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;
+            border-bottom:1px solid #2E3350;">
+  <span style="color:#4CAF7D;font-size:1rem;flex-shrink:0;">✓</span>
+  <span style="font-size:0.85rem;color:#E8ECF4;">{c}</span>
+</div>""", unsafe_allow_html=True)
+        st.markdown(f"""
+<div class="alert-amber" style="margin-top:0.8rem;">
+  3 or more criteria not met → Route to Pre-Sales POC / Builder support or Success team
+</div>""", unsafe_allow_html=True)
 
 with tab2:
-    st.markdown("**Who:** FDE Portfolio Leader + Qualifying DS")
-    st.markdown("**What:** 2–3 day qualification sprint")
-    st.markdown("**SLA:** Readiness × PTC score + quadrant placement delivered within 1 week (S+1) of Stage 1 submission")
-    st.markdown("#### Assessment Dimensions")
-    dims = {
-        "Dimension": ["Business / OU Priority", "UC Complexity & Product Gap", "Consumption Potential", "Overall Readiness", "Ecosystem Availability"],
-        "Signal": ["AOV, AELA ACV, Big Bet alignment", "Standard vs. frontier, known blockers", "Targets set, consumption plan exists", "Executive sponsor, internal team, data readiness", "Partner / ProServ able to continue post-FDE"],
-        "Weight": ["High", "High", "High", "High", "Medium"],
-    }
-    st.dataframe(pd.DataFrame(dims), use_container_width=True, hide_index=True)
-    st.success("**Output:** Readiness × PTC zone + Quadrant placement")
+    col_a, col_b = st.columns([1, 1])
+    with col_a:
+        ctx_card([
+            ("Who", "FDE Portfolio Leader + Qualifying DS"),
+            ("What", "2–3 day qualification sprint"),
+            ("SLA", "Readiness × PTC score + quadrant placement within 1 week (S+1) of Stage 1"),
+        ])
+    with col_b:
+        st.markdown("#### Assessment Dimensions")
+        dims = [
+            ("💰", "Business / OU Priority",     "AOV, AELA ACV, Big Bet alignment"),
+            ("💡", "UC Complexity & Product Gap", "Standard vs. frontier, known blockers"),
+            ("📈", "Consumption Potential",       "Targets set, consumption plan exists"),
+            ("🏢", "Overall Readiness",           "Executive sponsor, internal team, data readiness"),
+            ("🔄", "Ecosystem Availability",      "Partner / ProServ continuity post-FDE"),
+        ]
+        for icon, dim, signal in dims:
+            st.markdown(f"""
+<div style="padding:7px 0;border-bottom:1px solid #2E3350;display:flex;gap:10px;align-items:flex-start;">
+  <span style="font-size:1rem;flex-shrink:0;">{icon}</span>
+  <div>
+    <div style="font-size:0.85rem;font-weight:600;color:#E8ECF4;">{dim}</div>
+    <div style="font-size:0.78rem;color:#8B92A8;">{signal}</div>
+  </div>
+</div>""", unsafe_allow_html=True)
+    st.markdown(f'<div class="alert-green" style="margin-top:1rem;">✅ <strong>Output:</strong> Readiness × PTC zone + Quadrant placement</div>', unsafe_allow_html=True)
 
 with tab3:
-    st.markdown("**Who:** FR FDE OU Leader + Sales SVP (or delegate)")
-    st.markdown("**What:** Submit via `#agentforce-fde-momentum-program-nominations` per Global SOP")
-    st.markdown("**SLA:** OU Leader approval decision within S+1 of Stage 2 output")
-    st.markdown("#### Stage 3 Checklist")
-    for item in ["Attach FR pre-qualification output", "Indicate quadrant placement and recommended engagement model", "Confirm pod capacity availability", "DS allocated for extended qualification", "Deep-dive on pre-qualif", "Recommend Start date + engagement model"]:
-        st.markdown(f"☐ {item}")
+    col_a, col_b = st.columns([1, 1])
+    with col_a:
+        ctx_card([
+            ("Who", "FR FDE OU Leader + Sales SVP (or delegate)"),
+            ("What", "Submit via #agentforce-fde-momentum-program-nominations per Global SOP"),
+            ("SLA", "OU Leader approval decision within S+1 of Stage 2 output"),
+        ])
+    with col_b:
+        st.markdown("#### Stage 3 Checklist")
+        for item in [
+            "Attach FR pre-qualification output",
+            "Indicate quadrant placement and recommended engagement model",
+            "Confirm pod capacity availability",
+            "DS allocated for extended qualification",
+            "Deep-dive on pre-qualif",
+            "Recommend Start date + engagement model",
+        ]:
+            st.markdown(f"""
+<div style="display:flex;gap:10px;padding:7px 0;border-bottom:1px solid #2E3350;">
+  <span style="color:#8B92A8;font-size:0.9rem;">☐</span>
+  <span style="font-size:0.85rem;color:#E8ECF4;">{item}</span>
+</div>""", unsafe_allow_html=True)
 
 with tab4:
-    st.markdown("**Who:** FDE Portfolio Leader")
-    st.markdown("**What:** Assign pod, confirm SOW, set engagement start date and **target exit date**")
-    for item in ["Pod assigned in Org62 (DS as Case Owner, FDEs as Case Team)", "Exit date set from Day 1 — no open-ended engagements", "Engagement model and KPIs confirmed in account Momentum channel"]:
-        st.markdown(f"✅ {item}")
+    col_a, col_b = st.columns([1, 1])
+    with col_a:
+        ctx_card([
+            ("Who", "FDE Portfolio Leader"),
+            ("What", "Assign pod, confirm SOW, set engagement start date and target exit date"),
+        ])
+    with col_b:
+        for item in [
+            "Pod assigned in Org62 (DS as Case Owner, FDEs as Case Team)",
+            "Exit date set from Day 1 — no open-ended engagements",
+            "Engagement model and KPIs confirmed in account Momentum channel",
+        ]:
+            st.markdown(f"""
+<div style="display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #2E3350;">
+  <span style="color:#4CAF7D;font-size:1rem;flex-shrink:0;">✓</span>
+  <span style="font-size:0.85rem;color:#E8ECF4;">{item}</span>
+</div>""", unsafe_allow_html=True)
 
 st.markdown("---")
 st.markdown("### DS Bandwidth — The Hidden Constraint")
 st.markdown("The DS is the **primary qualification engine**. Protecting 15–20% of DS time for pipeline pre-qualification is a structural requirement.")
-bw = {"DS Activity": ["Current account delivery (Q1/Q2 pod)", "Pipeline qualification (Stage 2 pre-screening)", "Internal / CoE / ecosystem upskilling"],
-      "Target Allocation": ["~70–80%", "~15–20%", "~5–10%"]}
-st.dataframe(pd.DataFrame(bw), use_container_width=True, hide_index=True)
-st.warning("**Key implication:** A DS at 100% on a Q1 (Lead) account is unavailable for intake. Q1 accounts must never saturate the full DS capacity simultaneously.")
+
+bw_cols = st.columns(3)
+bw_data = [
+    ("~70–80%", "Current account delivery", "#0176D3"),
+    ("~15–20%", "Pipeline qualification (Stage 2 pre-screening)", "#2E844A"),
+    ("~5–10%",  "Internal / CoE / ecosystem upskilling", "#7526E3"),
+]
+for col, (pct, label, color) in zip(bw_cols, bw_data):
+    col.markdown(f"""
+<div class="card" style="border-top:3px solid {color};text-align:center;">
+  <div style="font-size:2rem;font-weight:800;color:#FFFFFF;">{pct}</div>
+  <div style="font-size:0.82rem;color:#8B92A8;margin-top:0.3rem;">{label}</div>
+</div>""", unsafe_allow_html=True)
+
+st.markdown(f"""
+<div class="alert-amber" style="margin-top:1rem;">
+  ⚠️ <strong>Key implication:</strong> A DS at 100% on a Q1 (Lead) account is unavailable for intake.
+  Q1 accounts must never saturate the full DS capacity simultaneously.
+</div>""", unsafe_allow_html=True)
